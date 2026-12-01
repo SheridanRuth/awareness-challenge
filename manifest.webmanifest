@@ -1,7 +1,7 @@
 {
-  "name": "30 Day Awareness Challenge",
-  "short_name": "30 Days",
-  "description": "A 30 day somatic awareness practice with Sheridan Ruth.",
+  "name": "Know What You Want",
+  "short_name": "Know What",
+  "description": "A 30 day somatic practice with Sheridan Ruth.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
