@@ -1617,11 +1617,10 @@
           <div class="gate-row"><input id="code-input" type="text" placeholder="Your code" autocomplete="off" autocapitalize="characters"><button id="code-btn" type="button">Unlock</button></div>
           <div class="gate-msg" id="code-msg" role="status"></div>
         </div>
-        <div class="gate-box" id="email-box" style="display:none">
-          <h3>Not ready yet?</h3>
-          <p>Leave your email and I'll send you a note.</p>
-          <div class="gate-row"><input id="email-input" type="email" placeholder="you@example.com" autocomplete="email"><button id="email-btn" type="button">Send</button></div>
-          <div class="gate-msg" id="email-msg" role="status"></div>
+        <div class="gate-box" id="email-box">
+          <h3>Not ready yet? Stay in touch.</h3>
+          <p>Leave your email and I'll send you the next steps.</p>
+          <script async data-uid="5f20554894" src="https://sheridanruth.kit.com/5f20554894/index.js"></script>
         </div>
       </div>
     </section>
@@ -1678,7 +1677,6 @@ const CHECKIN_EMAIL = 'sheridan@sheridanruth.com';
 const CALL_LINK = '';   // paste your Day 14 booking link here
 const FREE_DAYS = 3;     // days anyone can do without paying
 const STRIPE_LINK = 'https://buy.stripe.com/7sY8wP8Hw3Qg5V08Jo3841m';  // paste your Stripe Payment Link here
-const EMAIL_CAPTURE_URL = ''; // optional: your email form's POST address (Kit, Mailchimp, Formspree etc.)
 const ACCESS_CODE_HASHES = ['04507e31353722851b1b1f717e363a0ab365db9a363f363b6734219f709c6831','20586625f8c7a70e0bbb622a162098395bfbae852ddb7ef94c65445fb1747d87']; // SHA-256 of each valid code: buyers (via Stripe redirect), 1:1 clients
 const ACCESS_KEY = 'awareness-challenge-access-v1';
 const AUDIO = {};       // add files by day, e.g. { 1: 'https://.../day-1.mp3', 2: '...' }
@@ -1883,19 +1881,6 @@ document.getElementById('code-btn').addEventListener('click', async () => {
   } else { msg.textContent = "That code didn't work. Check it and try again."; }
 });
 document.getElementById('code-input').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('code-btn').click(); });
-if (EMAIL_CAPTURE_URL) {
-  document.getElementById('email-box').style.display = 'block';
-  document.getElementById('email-btn').addEventListener('click', async () => {
-    const em = document.getElementById('email-input').value.trim();
-    const msg = document.getElementById('email-msg');
-    if (!/^\S+@\S+\.\S+$/.test(em)) { msg.textContent = 'Please enter a valid email.'; return; }
-    try {
-      await fetch(EMAIL_CAPTURE_URL, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'email=' + encodeURIComponent(em), mode: 'no-cors' });
-      msg.style.color = 'var(--sage)'; msg.textContent = 'Thank you. I\'ll be in touch.';
-    } catch (e) { msg.textContent = 'Something went wrong. Please try again.'; }
-  });
-}
-
 // initial route
 (async function init() {
   const hash = location.hash.replace('#', '');
