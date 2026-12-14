@@ -515,7 +515,7 @@
 <p style="margin:32px auto 0; max-width:600px; font-size:20px; line-height:1.6; color:#4A4541">You want to feel creative and like yourself again, so you're deciding whether to leave, restructure or pivot. This is step one on the path to building a life that's stable, nourishing and you feel alive.</p>
 
 <div style="margin-top:40px">
-<a href="#" class="begin-link">Begin Day 1 →</a>
+<a href="#day-1" class="begin-link">Begin Day 1 →</a>
 </div>
 </div>
 <div style="margin-top:96px; display:flex; flex-wrap:wrap; justify-content:center; gap:40px 80px; text-align:center">
@@ -669,7 +669,7 @@
 <h2 style="margin:0 auto; max-width:820px; font-family:'Instrument Serif','Cormorant Garamond',Georgia,serif; font-weight:400; font-size:clamp(42px,7vw,84px); line-height:1; letter-spacing:-0.02em; color:#121110">Day 1 takes <i style="color:#5C121A">five to ten minutes.</i></h2>
 <p style="margin:28px auto 0; max-width:520px; font-size:20px; line-height:1.6; color:#4A4541">Read the script, do the practice, write one line.</p>
 <div style="margin-top:40px">
-<a href="#" class="begin-link">Begin Day 1 →</a>
+<a href="#day-1" class="begin-link">Begin Day 1 →</a>
 </div>
 <div style="margin-top:112px; padding-bottom:16px; font-size:14px; line-height:1.5; color:#6B655F">Sheridan Ruth · Somatic coach · Trauma therapist · Bestselling author</div>
 </div>
@@ -1890,6 +1890,7 @@ function updateProgressUI() {
   if (tp) tp.textContent = done + ' of ' + ALL_DAYS.length + ' days done';
   const nextDay = ALL_DAYS.find(d => !progress[d]);
   document.querySelectorAll('.begin-link').forEach(a => {
+    a.setAttribute('href', '#day-' + (nextDay || 1));
     a.textContent = done === 0 ? 'Begin Day 1 →' : (nextDay ? 'Continue with Day ' + nextDay + ' →' : 'Review the challenge →');
   });
   refreshGate();
@@ -2058,6 +2059,14 @@ document.getElementById('code-btn').addEventListener('click', async () => {
   } else { msg.textContent = "That code didn't work. Check it and try again."; }
 });
 document.getElementById('code-input').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('code-btn').click(); });
+window.addEventListener('hashchange', () => {
+  const h = location.hash.replace('#', '');
+  if (h.startsWith('day-')) {
+    const n = parseInt(h.slice(4), 10);
+    const active = document.querySelector('.day-card.active');
+    if (ALL_DAYS.includes(n) && !(active && active.id === 'day-' + n && document.getElementById('view-days').style.display === 'block')) showDay(n);
+  }
+});
 // initial route
 (async function init() {
   const hash = location.hash.replace('#', '');
