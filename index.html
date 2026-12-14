@@ -1902,7 +1902,7 @@ const STRIPE_LINK = 'https://buy.stripe.com/7sY8wP8Hw3Qg5V08Jo3841m';  // paste 
 const ACCESS_CODE_HASHES = ['04507e31353722851b1b1f717e363a0ab365db9a363f363b6734219f709c6831','20586625f8c7a70e0bbb622a162098395bfbae852ddb7ef94c65445fb1747d87']; // SHA-256 of each valid code: buyers (via Stripe redirect), 1:1 clients
 const ACCESS_KEY = 'awareness-challenge-access-v1';
 const SHOW_SCRIPTS = false;   // true shows the written script under each day
-const AUDIO = {};       // add files by day, e.g. { 1: 'https://.../day-1.mp3', 2: '...' }
+const AUDIO = { 1: 'audio/day-1.mp3', 2: 'audio/day-2.mp3', 3: 'audio/day-3.mp3', 4: 'audio/day-4.mp3', 5: 'audio/day-5.mp3' };       // add files by day, e.g. { 1: 'https://.../day-1.mp3', 2: '...' }
 const CHECKIN_SUBJECTS = {
   7: 'Day 7 check-in: what I think, what I feel and what my body needs',
   14: 'Day 14 check-in: which voices are mine and which belong to everyone else',
@@ -2072,7 +2072,7 @@ document.querySelectorAll('.audio-slot').forEach(s => {
   const src = AUDIO[s.dataset.day];
   if (!src) return;
   s.classList.add('has-audio');
-  s.innerHTML = '<audio controls preload="none" src="' + src + '"></audio>';
+  s.innerHTML = '<audio controls preload="metadata" src="' + src + '"></audio>';
 });
 document.getElementById('home-btn').addEventListener('click', () => { showView('welcome'); window.scrollTo(0, 0); location.hash = ''; });
 document.getElementById('days-btn').addEventListener('click', () => { const s = document.querySelector('.sidebar'); if (s) s.scrollIntoView({ behavior: 'smooth' }); });
