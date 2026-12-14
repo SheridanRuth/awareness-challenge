@@ -270,6 +270,13 @@
   }
   body.no-scripts .day-body > :not(.before-note):not(.checkin) { display:none; }
   body.no-scripts .script-hint { display:none; }
+  .faq-item { border-bottom:1px solid rgba(18,17,16,0.12); }
+  .faq-item summary { list-style:none; cursor:pointer; padding:22px 40px 22px 0; position:relative; font-size:18px; line-height:1.4; font-weight:600; color:#121110; }
+  .faq-item summary::-webkit-details-marker { display:none; }
+  .faq-item summary::after { content:'+'; position:absolute; right:4px; top:18px; font-size:26px; font-weight:400; color:#7D5F2E; }
+  .faq-item[open] summary::after { content:'\2212'; }
+  .faq-a { padding:0 0 22px; }
+  .faq-a p { margin:0 0 12px; font-size:16px; line-height:1.65; color:#4A4541; }
   .before-note { margin: 0 0 22px; padding: 12px 16px; border-left: 3px solid var(--wk, #B8955A); background: color-mix(in srgb, var(--wk, #B8955A) 12%, #F8F5EF); border-radius: 0 12px 12px 0; font-size: 15px; color: var(--ink-soft); }
   .done-row { margin-top:28px; padding-top:20px; border-top:1px solid var(--line); display:flex; justify-content:flex-end; }
   .done-row .complete-toggle { font-size:15px; gap:10px; }
@@ -664,6 +671,47 @@
 </section>
 
 <!-- CLOSING -->
+<!-- FAQ -->
+<section id="faq" style="max-width:760px; margin:0 auto; padding:0 clamp(20px,5vw,64px) 120px">
+<div style="text-align:center">
+<div style="font-size:14px; line-height:1.4; font-weight:500; color:#7D5F2E">Questions</div>
+<h2 style="margin:20px auto 0; font-family:'Instrument Serif','Cormorant Garamond',Georgia,serif; font-weight:400; font-size:clamp(38px,5.5vw,64px); line-height:1.02; letter-spacing:-0.015em; color:#121110">How will I know I'm <i style="color:#5C121A">doing it right?</i></h2>
+</div>
+<div style="margin-top:48px; border-top:1px solid rgba(18,17,16,0.12)">
+<details class="faq-item" open>
+<summary>How do I know if I'm doing it right?</summary>
+<div class="faq-a"><p>If you're asking the question and writing down what you notice, you're doing it right. The question is "What am I aware of?" Any thought, sensation or emotion is a good answer. The answer will change, and it may also stay the same. Either way, you're practicing.</p><p>If a thought about doing it right shows up, label it as a thought and ask the question again. That is the practice.</p></div>
+</details>
+<details class="faq-item">
+<summary>What will tell me it's working?</summary>
+<div class="faq-a"><p>The check-ins are built around that. By Day 7, you can tell what you think from what you feel, and what your body needs. By Day 14, you can tell which voices are yours and which belong to everyone else. By Day 30, you've cleared away enough thoughts and judgments to ask what you really want, and you have a daily practice to keep doing it.</p><p>At each check-in you send me your notebook lines and I'll tell you what I see.</p></div>
+</details>
+<details class="faq-item">
+<summary>What if I feel nothing?</summary>
+<div class="faq-a"><p>That's a common answer, and it's still data. Day 5 is about exactly this. You look for the nothing, describe it, and write down what it felt like.</p></div>
+</details>
+<details class="faq-item">
+<summary>What if I've done meditation or therapy before?</summary>
+<div class="faq-a"><p>Part of you may think, "I know this one." That's a thought. Notice it, and ask the question as if you've never asked it.</p></div>
+</details>
+<details class="faq-item">
+<summary>What if I miss a day or get off track?</summary>
+<div class="faq-a"><p>You will, and that's expected. What matters is that you keep coming back. It's okay if it takes you longer than 30 days. Each day unlocks when you mark the one before it done, so there's no deadline and no way to fall behind.</p></div>
+</details>
+<details class="faq-item">
+<summary>What if it brings up something heavy?</summary>
+<div class="faq-a"><p>Every day starts with a note on what to do if it gets to be too much. In short, open your eyes, look around the room, feel your feet on the floor and stop there. You can try again later.</p></div>
+</details>
+<details class="faq-item">
+<summary>How long does each day take, and what do I need?</summary>
+<div class="faq-a"><p>Five to ten minutes a day for most of it, with longer sessions in the last week. You need a notebook and a pen. There's nothing to buy and no gear.</p></div>
+</details>
+<details class="faq-item">
+<summary>What does it cost?</summary>
+<div class="faq-a"><p>Days 1 to 3 are free, with no sign-up needed. The full 30 days is $99, once. It includes the three check-ins with me and a 20 minute call on Day 14.</p></div>
+</details>
+</div>
+</section>
 <section id="begin" style="background:radial-gradient(70% 70% at 50% 100%, rgba(184,149,90,0.20), rgba(239,234,226,0) 72%)">
 <div style="max-width:1040px; margin:0 auto; padding:48px clamp(20px,5vw,64px) 48px; text-align:center">
 <h2 style="margin:0 auto; max-width:820px; font-family:'Instrument Serif','Cormorant Garamond',Georgia,serif; font-weight:400; font-size:clamp(42px,7vw,84px); line-height:1; letter-spacing:-0.02em; color:#121110">Day 1 takes <i style="color:#5C121A">five to ten minutes.</i></h2>
